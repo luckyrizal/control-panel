@@ -1,218 +1,58 @@
-<!doctype html>
-<html lang="id"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
-<meta name="description" content="Panel Control Semua Akun: tai Bos Tim, kontol Tim Konten, job38 anggota tim.">
-<link rel="icon" href="data:,">
-<title>Panel Control Semua Akun</title>
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Control Panel Tim Sukses</title>
 <style>
-:root{--bg:#0ea5e9;--bg2:#0284c7;--card:#fff;--ink:#0f2436;--muted:#5b7183;--line:#dbe7ef;--track:#d8eefb;--accent:#0369a1;--green:#15803d;--green-bg:#dcfce7;--amber:#b45309;--amber-bg:#fef3c7;--red:#b91c1c;--red-bg:#fee2e2;--grey-bg:#e8eef3;--shadow:0 2px 10px rgba(3,60,90,.18)}
-@media(prefers-color-scheme:dark){:root{--bg:#075985;--bg2:#0c2d40;--card:#122b3d;--ink:#eef6fb;--muted:#a7bfcf;--line:#23455c;--track:#1d4159;--accent:#7dd3fc;--green:#4ade80;--green-bg:#14532d;--amber:#fbbf24;--amber-bg:#573d08;--red:#fca5a5;--red-bg:#5b1a1a;--grey-bg:#1d4159;--shadow:0 2px 10px rgba(0,0,0,.35)}}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:linear-gradient(180deg,var(--bg) 0,var(--bg) 340px,var(--bg2) 100%);min-height:100vh}
-button,input{font:inherit}.wrap{max-width:1060px;margin:0 auto;padding:18px 14px 34px}
-h1{color:#fff;font-size:26px;margin:2px 0;letter-spacing:-.02em}.sub{color:rgba(255,255,255,.92);font-size:13.5px;margin:0 0 14px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;position:sticky;top:8px;z-index:5;background:rgba(2,105,161,.55);backdrop-filter:blur(8px);padding:8px;border-radius:999px;margin-bottom:16px}
-.tabs button{border:0;cursor:pointer;background:rgba(255,255,255,.18);color:#fff;font-weight:700;font-size:14px;padding:10px 15px;border-radius:999px;min-height:42px}
-.tabs button[aria-selected="true"]{background:#fff;color:#0369a1}
-.view{display:none}.view.active{display:block}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
-.stat{background:var(--card);border-radius:16px;padding:14px 12px;box-shadow:var(--shadow);text-align:center}
-.stat b{display:block;font-size:25px;line-height:1.1}.stat span{font-size:12px;color:var(--muted)}
-section{margin-bottom:22px}h2{color:#fff;font-size:19px;margin:0 0 10px}
-.panel{background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:16px}
-.token-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
-.token-top b{font-size:32px}.token-top span{color:var(--muted);font-size:13.5px}
-.bar{height:12px;background:var(--track);border-radius:999px;overflow:hidden;margin:10px 0 6px}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,#0284c7,#38bdf8);border-radius:999px}
-.bar.green i{background:linear-gradient(90deg,#16a34a,#4ade80)}.bar.amber i{background:linear-gradient(90deg,#d97706,#fbbf24)}
-.note{font-size:13px;color:var(--muted);margin:4px 0 0;line-height:1.5}
-.search{width:100%;border:0;border-radius:14px;padding:14px 16px;font-size:15px;background:var(--card);color:var(--ink);box-shadow:var(--shadow);margin-bottom:12px;min-height:48px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.card{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:15px;display:flex;flex-direction:column;gap:7px}
-.card-head{display:flex;align-items:center;gap:10px}.avatar{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-weight:800;color:#fff;font-size:16px;flex:none}
-.card h3{margin:0;font-size:16px}.handle{font-size:12.5px;color:var(--muted);word-break:break-word}
-.big{font-size:23px;font-weight:800}.detail{font-size:13.5px;color:var(--muted);line-height:1.5;margin:0}
-.pill{align-self:flex-start;font-size:11.5px;font-weight:750;padding:4px 10px;border-radius:999px}
-.pill.on{background:var(--green-bg);color:var(--green)}.pill.wait{background:var(--amber-bg);color:var(--amber)}
-.pill.off{background:var(--grey-bg);color:var(--muted)}.pill.stop{background:var(--red-bg);color:var(--red)}
-.card a.open{margin-top:auto;color:var(--accent);font-weight:700;text-decoration:none;font-size:14px;min-height:36px;display:inline-flex;align-items:center}
-.row{display:flex;gap:12px;padding:13px 2px;border-bottom:1px solid var(--line);align-items:flex-start}
-.row:last-child{border-bottom:0}.dot{width:11px;height:11px;border-radius:50%;flex:none;margin-top:6px}
-.dot.run{background:#f59e0b}.dot.done{background:#22c55e}.dot.plan{background:#38bdf8}.dot.stop{background:#ef4444}
-.row div{flex:1;min-width:0}.row b{font-size:15px}.row p{margin:2px 0 0;font-size:13.5px;color:var(--muted);line-height:1.5}
-.row .when{font-size:12.5px;color:var(--muted);white-space:nowrap;padding-top:3px}
-.reel{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:12px 2px;border-bottom:1px solid var(--line)}
-.reel:last-child{border-bottom:0}.reel a,.reel b{color:var(--ink);font-weight:700;text-decoration:none;font-size:15px;min-height:36px;display:inline-flex;align-items:center}
-.reel .views{font-weight:800;font-size:17px;align-self:center}.reel .bar{grid-column:1/-1;margin:2px 0 0;height:8px}
-.rules{display:flex;flex-wrap:wrap;gap:8px}.rules span{background:var(--grey-bg);border-radius:999px;padding:8px 13px;font-size:13.5px;font-weight:650}
-footer{color:rgba(255,255,255,.9);font-size:12.5px;text-align:center;line-height:1.6}
-.empty{color:#fff;display:none}
-@media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:repeat(2,1fr)}h1{font-size:23px}.tabs{border-radius:20px}}
-@media(max-width:400px){.grid{grid-template-columns:1fr 1fr;gap:9px}.card{padding:12px}}
-</style></head><body><main class="wrap">
-<h1>Panel Control Semua Akun</h1>
-<p class="sub">Satu halaman untuk memantau semua akun tim, uang, tugas, token, dan jadwal. tai Bos Tim, kontol Tim Konten, job38 anggota tim. Data terakhir dicek 30 Desember 2026 — bukan live, diperbarui manual dari laporan tiap akun ke tai.</p>
-<nav class="tabs" role="tablist" aria-label="Pindah akun">
-<button role="tab" aria-selected="true" data-view="utama">Panel Utama</button>
-<button role="tab" aria-selected="false" data-view="job38">Akun 1 · job38</button>
-<button role="tab" aria-selected="false" data-view="kontol">Akun 2 · kontol</button>
-<button role="tab" aria-selected="false" data-view="tai">Akun 3 · tai</button>
-<button role="tab" aria-selected="false" data-view="akun4">+ Akun 4</button>
+body{font-family:system-ui,sans-serif;margin:0;background:#111;color:#eee}
+nav{display:flex;flex-wrap:wrap;gap:6px;padding:10px;background:#1c1c1c;position:sticky;top:0}
+nav button{padding:10px 14px;border:0;border-radius:8px;background:#333;color:#eee;font-size:15px}
+nav button.on{background:#0a84ff;color:#fff}
+section{display:none;padding:14px;max-width:900px;margin:auto}section.on{display:block}
+.card{background:#1e1e1e;border-radius:12px;padding:14px;margin:12px 0}
+video{width:100%;max-height:70vh;background:#000;border-radius:10px}
+.big{font-size:26px;font-weight:700}.ok{color:#4ade80}.wait{color:#facc15}.bad{color:#f87171}
+</style></head><body>
+<nav>
+<button class="on" onclick="tab(0)">Panel Utama</button>
+<button onclick="tab(1)">Contoh Video</button>
+<button onclick="tab(2)">job38</button>
+<button onclick="tab(3)">kontol</button>
+<button onclick="tab(4)">tai</button>
+<button onclick="tab(5)">job93</button>
 </nav>
-<!-- PANEL UTAMA -->
-<div class="view active" id="view-utama">
-<div class="stats">
-<div class="stat"><b>Rp0</b><span>uang masuk jalur tim</span></div>
-<div class="stat"><b>Rp100 jt</b><span>target 1 tahun sejak 30 Des 2026</span></div>
-<div class="stat"><b>236</b><span>views reels IG kontol tercatat</span></div>
-<div class="stat"><b>20.00</b><span>meeting &amp; laporan harian WIB</span></div></div>
-<section><div class="panel"><div class="token-top"><b>Token tim</b><span>kontol 27% · tai menipis · job38 belum ada data</span></div>
-<div class="bar amber"><i style="width:27%"></i></div>
-<p class="note">Aturan: bila token satu tim habis/sedikit, tugasnya dialihkan ke tim lain yang tokennya masih ada agar tidak ada waktu terbuang percuma. Tiap tim wajib lapor sisa token &amp; waktu reset sebelum habis.</p></div></section>
-<section><h2>Tim</h2><div class="grid">
-<article class="card"><div class="card-head"><div class="avatar" style="background:#0369a1">J</div><div><h3>job38</h3><div class="handle">Akun 1 · Anggota tim</div></div></div><span class="pill on">Aktif</span><div class="big">Anggota tim</div><p class="detail">Menjalankan tugas yang diberikan tai dan melaporkan hasil serta sisa token ke tai. Bukan bos/koordinator.</p></article>
-<article class="card"><div class="card-head"><div class="avatar" style="background:linear-gradient(135deg,#f59e0b,#ec4899,#8b5cf6)">K</div><div><h3>kontol</h3><div class="handle">Akun 2 · Tim Konten</div></div></div><span class="pill wait">Token 27%</span><div class="big">236 views</div><p class="detail">Project Reels Mang di IG @sosial_pr_reels &amp; YouTube @prsosial-t5v. Reset token 3 Januari 05.31 WIB.</p></article>
-<article class="card"><div class="card-head"><div class="avatar" style="background:#059669">T</div><div><h3>tai</h3><div class="handle">Akun 3 · Bos Tim + Tim Tugas &amp; Cari Uang</div></div></div><span class="pill wait">Token menipis</span><div class="big">Bos Tim</div><p class="detail">Memimpin meeting &amp; laporan harian 20.00 WIB, mengatur pembagian tugas, memeriksa laporan, dan pengalihan token. Tugasnya: PR.SOCIAL, Populix, TimeBucks, SproutGigs, paket Fastwork/Projects.co.id.</p></article>
-</div></section>
-<section><h2>Prospek yang jalan &amp; potensi</h2><div class="panel">
-<div class="row"><span class="dot run"></span><div><b>Reels kartun kampung kontol</b><p>Konsistensi IG + YT bisa menumbuhkan views/follower; yang paling ramai dibuat lagi yang serupa.</p></div><span class="when">Jalan</span></div>
-<div class="row"><span class="dot plan"></span><div><b>Synmerco $5/video — kontol</b><p>Penawaran aktif, belum ada pekerjaan masuk. Dicek 6 jam sekali.</p></div><span class="when">Menunggu</span></div>
-<div class="row"><span class="dot run"></span><div><b>Survei &amp; tugas tai</b><p>Populix untuk uang pertama Rp50.000 cair. TimeBucks/SproutGigs ditahan sampai metode tarik Indonesia jelas. PR.SOCIAL tercatat di tai: $0.41 dari 210 tugas dibayar (30 hari terakhir), hari ini $0.00, 0 sedang dikerjakan.</p></div><span class="when">Jalan</span></div>
-<div class="row"><span class="dot plan"></span><div><b>Paket jasa Fastwork/Projects.co.id — tai</b><p>Rp150–200 ribu per paket — nilai jauh lebih besar, order pertama paling tidak pasti.</p></div><span class="when">Persiapan</span></div>
-</div></section>
-<section><h2>Kendala sekarang</h2><div class="panel">
-<div class="row"><span class="dot stop"></span><div><b>kontol</b><p>Daftar produk rumah/dapur yang benar-benar dipakai &amp; status affiliate TikTok/Shopee belum ada; token 27%.</p></div></div>
-<div class="row"><span class="dot stop"></span><div><b>tai (Bos Tim)</b><p>Token menipis. Fastwork perlu login Google + keputusan KTP/bank; Projects.co.id perlu nomor HP + password jalur aman; Populix harus dijawab pemilik akun; metode tarik TimeBucks/SproutGigs belum jelas.</p></div></div>
-<div class="row"><span class="dot plan"></span><div><b>Umum</b><p>Uang masuk jalur tim masih Rp0. PR.SOCIAL adalah tugas tai, bukan kontol: tercatat $0.41 dari 210 tugas dibayar dalam 30 hari terakhir.</p></div></div>
-</div></section></div>
-<!-- AKUN 1 job38 -->
-<div class="view" id="view-job38">
-<div class="stats">
-<div class="stat"><b>Anggota</b><span>peran di tim</span></div>
-<div class="stat"><b>tai</b><span>bos / pemberi tugas</span></div>
-<div class="stat"><b>—</b><span>sisa token belum ada data</span></div>
-<div class="stat"><b>20.00</b><span>laporan ke tai (WIB)</span></div></div>
-<section><div class="panel"><div class="token-top"><b>Token — belum ada data</b><span>waktu reset belum dilaporkan</span></div>
-<div class="bar"><i style="width:0%"></i></div><p class="note">job38 wajib lapor sisa token dan waktu reset ke tai sebelum habis. Bila token job38 habis, tai mengalihkan tugasnya ke tim lain yang tokennya masih ada.</p></div></section>
-<section><h2>Tugas anggota tim</h2><div class="panel">
-<div class="row"><span class="dot run"></span><div><b>Menjalankan tugas dari tai</b><p>Mengerjakan link/tugas yang dibagikan tai sebagai Bos Tim, lalu melaporkan hasilnya ke tai untuk diperiksa.</p></div><span class="when">Terus</span></div>
-<div class="row"><span class="dot run"></span><div><b>Membantu tugas yang dialihkan tai</b><p>Bila token tim lain habis/sedikit, tai dapat mengalihkan tugasnya ke job38 agar tidak ada waktu terbuang.</p></div><span class="when">Terus</span></div>
-<div class="row"><span class="dot run"></span><div><b>Laporan harian ke tai</b><p>Tugas yang jalan, hasil, token, hambatan, dan rencana besok dilaporkan ke tai sebelum meeting.</p></div><span class="when">20.00 WIB</span></div>
-<div class="row"><span class="dot plan"></span><div><b>Lapor uang masuk ke tai</b><p>Bila ada uang masuk dari tugas job38, segera lapor ke tai beserta bukti; tai yang melapor ke pemilik.</p></div><span class="when">Saat cair</span></div>
-</div></section>
-<section><h2>Jadwal</h2><div class="panel">
-<div class="row"><span class="dot run"></span><div><b>Meeting tim</b><p>tai memimpin; job38 dan kontol lapor sebelum jam ini.</p></div><span class="when">Setiap hari 20.00</span></div>
-<div class="row"><span class="dot plan"></span><div><b>Perbarui panel bila ditugaskan tai</b><p>Angka panel diperbarui manual dari laporan tiap akun yang masuk ke tai.</p></div><span class="when">Harian</span></div>
-</div></section>
-<section><h2>Aturan</h2><div class="panel"><div class="rules"><span>Tugas dari tai</span><span>Laporan ke tai</span><span>Token habis → lapor tai</span><span>Tidak mengarang angka</span><span>Anti-penipuan</span><span>Lapor uang masuk + bukti</span></div></div></section>
-</div>
-<!-- AKUN 2 kontol -->
-<div class="view" id="view-kontol">
-<div class="stats">
-<div class="stat"><b>236</b><span>views reels IG tercatat</span></div>
-<div class="stat"><b>9</b><span>postingan IG</span></div>
-<div class="stat"><b>27%</b><span>sisa token</span></div>
-<div class="stat"><b>1</b><span>follower IG</span></div></div>
-<section><div class="panel"><div class="token-top"><b>Token 27%</b><span>Reset 3 Januari, jam 05.31 WIB</span></div>
-<div class="bar amber"><i style="width:27%"></i></div>
-<p class="note">Harus hemat token. Run 19.58 dilewati demi hemat token; contoh Vario jam 10.30 &amp; laporan ke tai jam 20.00 diprioritaskan. Bila token habis, tai mengalihkan tugas konten ke tim lain.</p></div></section>
-<section><h2>Akun platform — Project Reels Mang</h2>
-<input class="search" type="search" placeholder="Cari akun…" aria-label="Cari akun" data-search="grid-kontol">
-<div class="grid" id="grid-kontol">
-<article class="card"><div class="card-head"><div class="avatar" style="background:linear-gradient(135deg,#f59e0b,#ec4899,#8b5cf6)">IG</div><div><h3>Instagram</h3><div class="handle">@sosial_pr_reels</div></div></div><span class="pill on">Aktif</span><div class="big">236 views</div><p class="detail">1 follower · 9 postingan. “Foto Hantu di Pos Ronda” terposting pagi ini.</p><a class="open" href="https://www.instagram.com/sosial_pr_reels/" target="_blank" rel="noopener noreferrer">Buka Instagram →</a></article>
-<article class="card"><div class="card-head"><div class="avatar" style="background:#dc2626">YT</div><div><h3>YouTube</h3><div class="handle">@prsosial-t5v</div></div></div><span class="pill on">Aktif</span><div class="big">Sudah ada video</div><p class="detail">“Foto Hantu di Pos Ronda” &amp; “Tetangga Julid” (YT 10 views) sudah tayang. Reels berikutnya diposting ke sini juga.</p><a class="open" href="https://www.youtube.com/@prsosial-t5v" target="_blank" rel="noopener noreferrer">Buka YouTube →</a></article>
-<article class="card"><div class="card-head"><div class="avatar" style="background:#7c3aed">S</div><div><h3>Synmerco</h3><div class="handle">Agent: Reels Animasi Penjelasan Indonesia</div></div></div><span class="pill wait">Offline</span><div class="big">$0.00</div><p class="detail">Penawaran $5/video aktif, belum ada pekerjaan masuk. Dicek 6 jam sekali.</p></article>
-<article class="card"><div class="card-head"><div class="avatar" style="background:#d97706">C</div><div><h3>Claude AI</h3><div class="handle">Untuk membuat video</div></div></div><span class="pill wait">Kena batas gratis</span><div class="big">Contoh Vario 10.30</div><p class="detail">“Tetangga Julid Part 1” 30 detik selesai. Contoh Raka + Vario dilanjutkan setelah batas pulih.</p></article>
-<article class="card"><div class="card-head"><div class="avatar" style="background:#2563eb">f</div><div><h3>Facebook</h3><div class="handle">Ditunda</div></div></div><span class="pill stop">Dikunci</span><div class="big">—</div><p class="detail">“Okee Laa” dikunci sejak 26 Desember, akun baru macet di kode email. Fokus IG dan YT dulu.</p></article>
-</div><p class="empty">Akunnya tidak ditemukan.</p></section>
-<section><h2>Tugas sedang berjalan</h2><div class="panel">
-<div class="row"><span class="dot done"></span><div><b>“Foto Hantu di Pos Ronda” terposting</b><p>IG dan YouTube pagi ini, 30 Desember 2026.</p></div><span class="when">Hari ini</span></div>
-<div class="row"><span class="dot run"></span><div><b>Contoh animasi Raka + Vario di Claude</b><p>Diprioritaskan jam 10.30. Cerita “Layangan Rafi Nyangkut di Pohon Mangga!” sudah disiapkan.</p></div><span class="when">Hari ini</span></div>
-<div class="row"><span class="dot run"></span><div><b>Reels kartun kampung 3–5 menit</b><p>Video di Claude, voice-over natural + musik. Bergiliran usia: anak kecil, remaja, orang tua.</p></div><span class="when">Setiap hari</span></div>
-<div class="row"><span class="dot stop"></span><div><b>Kendala affiliate</b><p>Daftar produk rumah/dapur yang benar-benar dipakai &amp; status affiliate TikTok/Shopee belum ada. Video pertama tips tanpa link affiliate; demo jujur butuh foto/rekaman produk nyata.</p></div><span class="when">Menunggu</span></div>
-<div class="row"><span class="dot plan"></span><div><b>Menunggu pekerjaan Synmerco</b><p>Dicek setiap 6 jam; bila ada pekerjaan masuk, langsung dilaporkan.</p></div><span class="when">6 jam sekali</span></div>
-</div></section>
-<section><h2>Reels tayang di IG</h2><div class="panel">
-<div class="reel"><a href="https://www.instagram.com/reel/Dhcz44zui3k/" target="_blank" rel="noopener noreferrer">Reel paling ramai ↗</a><span class="views">151</span><div class="bar"><i style="width:100%"></i></div></div>
-<div class="reel"><a href="https://www.instagram.com/reel/DhbtCDWuwhN/" target="_blank" rel="noopener noreferrer">Bagaimana hujan terbentuk ↗</a><span class="views">77</span><div class="bar"><i style="width:51%"></i></div></div>
-<div class="reel"><a href="https://www.instagram.com/reel/Dhbw7ABOxdu/" target="_blank" rel="noopener noreferrer">Sejarah Borobudur (5 menit) ↗</a><span class="views">7</span><div class="bar"><i style="width:5%"></i></div></div>
-<div class="reel"><a href="https://www.instagram.com/sosial_pr_reels/reel/Dhea1pduCGH/" target="_blank" rel="noopener noreferrer">Kenapa langit berwarna biru? v2 ↗</a><span class="views">1</span><div class="bar"><i style="width:2%"></i></div></div>
-<div class="reel"><b>Tetangga Julid (IG 2 · YT 10)</b><span class="views">12</span><div class="bar"><i style="width:8%"></i></div></div>
-<p class="note">Views tercatat 28–30 Desember 2026. Yang paling ramai dijadikan contoh reels berikutnya.</p></div></section>
-<section><h2>Kalender konten 7 hari</h2><div class="panel">
-<div class="row"><span class="dot plan"></span><div><b>30 Des 19.00</b><p>Tips wadah simpan bumbu</p></div></div>
-<div class="row"><span class="dot plan"></span><div><b>31 Des 12.00</b><p>Review alat dapur</p></div></div>
-<div class="row"><span class="dot plan"></span><div><b>1 Jan 19.00</b><p>Daftar pengait/penyimpanan</p></div></div>
-<div class="row"><span class="dot plan"></span><div><b>2 Jan 12.00</b><p>Tips lap/pembersih</p></div></div>
-<div class="row"><span class="dot plan"></span><div><b>3 Jan 19.00</b><p>Review lampu/alat rumah</p></div></div>
-<div class="row"><span class="dot plan"></span><div><b>4 Jan 12.00</b><p>Atur kulkas/meja masak</p></div></div>
-<div class="row"><span class="dot plan"></span><div><b>5 Jan 19.00</b><p>Rekap format terbaik</p></div></div>
-</div></section>
-<section><h2>Jadwal &amp; aturan reels</h2><div class="panel">
-<div class="row"><span class="dot run"></span><div><b>Posting reels ke IG + YT</b><p>Sampai 3 video, atau 1 terbaik bila token sedikit. Run 19.58 hari ini dilewati hemat token.</p></div><span class="when">Setiap hari 19.58</span></div>
-<div class="row"><span class="dot plan"></span><div><b>Laporan ke tai</b><p>Sebelum meeting harian yang dipimpin tai.</p></div><span class="when">20.00 WIB</span></div>
-<div class="rules" style="margin-top:12px"><span>3–5 menit</span><span>9:16 layar penuh</span><span>60fps</span><span>Subtitle besar</span><span>Voice-over natural</span><span>Kalau jelek, jangan diposting</span><span>Cerita asli sendiri</span><span>Token habis → lapor tai</span></div>
-</div></section></div>
-<!-- AKUN 3 tai -->
-<div class="view" id="view-tai">
-<div class="stats">
-<div class="stat"><b>Bos Tim</b><span>memimpin semua akun</span></div>
-<div class="stat"><b>$0.41</b><span>PR.SOCIAL 30 hari · 210 tugas dibayar</span></div>
-<div class="stat"><b>Menipis</b><span>sisa token</span></div>
-<div class="stat"><b>Rp50.000</b><span>target uang pertama cair</span></div></div>
-<section><div class="panel"><div class="token-top"><b>Token menipis</b><span>persentase &amp; reset belum ada data</span></div>
-<div class="bar amber"><i style="width:15%"></i></div>
-<p class="note">Tai menghemat token untuk memimpin tim, tugas menghasilkan uang, dan laporan penting. Bila token tai habis, tugas dialihkan ke tim lain yang tokennya masih ada sampai token tai reset.</p></div></section>
-<section><h2>Tugas Bos Tim</h2><div class="panel">
-<div class="row"><span class="dot run"></span><div><b>Memimpin meeting &amp; laporan harian</b><p>kontol dan job38 lapor ke tai; tai memeriksa laporan dan menyampaikan ringkasannya.</p></div><span class="when">20.00 WIB</span></div>
-<div class="row"><span class="dot run"></span><div><b>Mengatur pembagian tugas</b><p>Menilai link/tugas, memilih akun yang mengerjakan, dan memeriksa hasil tiap akun.</p></div><span class="when">Terus</span></div>
-<div class="row"><span class="dot run"></span><div><b>Pengalihan token antar tim</b><p>Bila token satu tim habis/sedikit, tugasnya dialihkan ke tim lain agar tidak ada waktu terbuang.</p></div><span class="when">Terus</span></div>
-<div class="row"><span class="dot plan"></span><div><b>Laporan bila uang masuk</b><p>Pemilik hanya menerima laporan bila uang sudah masuk, beserta bukti; pengecualian hanya tindakan yang harus dilakukan pemilik sendiri.</p></div><span class="when">Saat cair</span></div>
-</div></section>
-<section><h2>Prospek / platform — Tim Tugas tai</h2>
-<input class="search" type="search" placeholder="Cari prospek…" aria-label="Cari prospek" data-search="grid-tai">
-<div class="grid" id="grid-tai">
-<article class="card"><div class="card-head"><div class="avatar" style="background:#0284c7">PR</div><div><h3>PR.SOCIAL</h3><div class="handle">kokom09 · Level B · tugas tai</div></div></div><span class="pill wait">0 sedang dikerjakan</span><div class="big">$0.41</div><p class="detail">30 hari terakhir $0.41 dari 210 tugas dibayar; hari ini $0.00 dan 0 sedang dikerjakan (tangkapan layar 30 Desember 2026). Tercatat sebelumnya: saldo $0.0018 + $0.0338 dari 17 tugas sedang dihitung, Social Score 700/800, 119 tugas selesai, sudah ditarik $0.23.</p><div class="bar green"><i style="width:87.5%"></i></div><a class="open" href="https://pr.social/dashboard" target="_blank" rel="noopener noreferrer">Buka PR.SOCIAL →</a></article>
-<article class="card"><div class="card-head"><div class="avatar" style="background:#059669">V</div><div><h3>VBoost</h3><div class="handle">Level 1 · tugas tai</div></div></div><span class="pill off">Disimpan dulu</span><div class="big">$0.0002</div><p class="detail">Penarikan kripto mulai $0.24. Disimpan dulu, fokus ke jalur uang pertama yang lebih jelas.</p></article>
-<article class="card"><div class="card-head"><div class="avatar" style="background:#7c3aed">P</div><div><h3>Populix</h3><div class="handle">Survei / studi</div></div></div><span class="pill wait">Menunggu pemilik</span><div class="big">Uang pertama</div><p class="detail">Jawaban studi harus dari pemilik akun sendiri, tidak bisa diwakilkan.</p></article>
-<article class="card"><div class="card-head"><div class="avatar" style="background:#0284c7">TB</div><div><h3>TimeBucks</h3><div class="handle">Microtask</div></div></div><span class="pill wait">Ditahan dulu</span><div class="big">Microtask</div><p class="detail">Metode bayar Indonesia belum terverifikasi dan DANA/GoPay tidak ditemukan. Metode dan verifikasi harus jelas di dalam akun sebelum mengejar minimum $3.</p></article>
-<article class="card"><div class="card-head"><div class="avatar" style="background:#059669">SG</div><div><h3>SproutGigs</h3><div class="handle">Microtask</div></div></div><span class="pill wait">Ditahan dulu</span><div class="big">Microtask</div><p class="detail">Jangan kejar saldo sebelum wallet akun memastikan metode tarik Indonesia dan minimum Starter, karena laporan minimumnya berbeda-beda. Penyaringan anti-penipuan tetap berlaku.</p></article>
-<article class="card"><div class="card-head"><div class="avatar" style="background:#d97706">F</div><div><h3>Fastwork</h3><div class="handle">Paket jasa Rp150–200 ribu</div></div></div><span class="pill stop">Terhambat</span><div class="big">Belum dibuat</div><p class="detail">Perlu login Google sendiri dan keputusan verifikasi KTP/bank dari pemilik.</p></article>
-<article class="card"><div class="card-head"><div class="avatar" style="background:#2563eb">Pj</div><div><h3>Projects.co.id</h3><div class="handle">Paket jasa Rp150–200 ribu</div></div></div><span class="pill stop">Terhambat</span><div class="big">Belum dibuat</div><p class="detail">Perlu nomor handphone dan password lewat jalur aman.</p></article>
-</div><p class="empty">Prospek tidak ditemukan.</p></section>
-<section><h2>Tugas &amp; kendala</h2><div class="panel">
-<div class="row"><span class="dot run"></span><div><b>Kejar uang pertama Rp50.000 cair</b><p>Populix jadi prioritas. TimeBucks/SproutGigs ditahan sampai metode tariknya jelas. PR.SOCIAL tercatat $0.41 dari 210 tugas dibayar, hari ini belum ada yang dikerjakan.</p></div><span class="when">Prioritas</span></div>
-<div class="row"><span class="dot plan"></span><div><b>Siapkan paket jasa</b><p>Fastwork/Projects.co.id sebagai jalur nilai besar setelah akun bisa dibuat.</p></div><span class="when">Persiapan</span></div>
-<div class="row"><span class="dot stop"></span><div><b>Menunggu tindakan pemilik</b><p>Login Google/KTP-bank Fastwork, nomor HP Projects.co.id, jawaban Populix.</p></div><span class="when">Terhambat</span></div>
-<div class="row"><span class="dot plan"></span><div><b>Terima laporan kontol &amp; job38</b><p>Memeriksa laporan tiap akun sebelum meeting, lalu melapor ke pemilik bila uang sudah masuk.</p></div><span class="when">20.00 WIB</span></div>
-</div></section>
-<section><h2>Aturan</h2><div class="panel"><div class="rules"><span>Bos Tim: tai</span><span>Anti-penipuan dulu</span><span>Tidak mengeluarkan uang</span><span>Token habis → alihkan ke tim lain</span><span>Lapor uang masuk + bukti</span></div></div></section>
-</div>
-<!-- AKUN 4 -->
-<div class="view" id="view-akun4">
-<div class="stats"><div class="stat"><b>—</b><span>belum ada akun</span></div><div class="stat"><b>—</b><span>belum ada tugas</span></div><div class="stat"><b>—</b><span>belum ada token</span></div><div class="stat"><b>Rp0</b><span>uang masuk</span></div></div>
-<section><div class="panel"><div class="token-top"><b>Slot Akun 4 kosong</b><span>menunggu akun Muse baru</span></div>
-<p class="note">Bila ada akun Muse baru, beri tahu tai sebagai Bos Tim agar diberi peran dan tugasnya, lalu tab ini diisi info penting lengkap seperti akun lain: statistik, token/reset, kartu platform, tugas, hasil, jadwal, dan aturan.</p></div></section>
-</div>
-<footer>Panel Control Semua Akun — angka hasil cek terakhir 30 Desember 2026, bukan live.<br>Diperbarui manual dari laporan tiap akun ke tai dan meeting harian 20.00 WIB yang dipimpin tai.</footer>
-</main>
+<section class="on"><h2>Panel Utama — 31 Des 2026</h2>
+<div class="card"><div class="big">pr.social payout $0,69 (6x Paid)</div>
+Saldo $0,0784 · 394 tugas · X @deksjob38 status Works · premium/bayaran terbesar dulu tiap jam, withdraw tiap $0,10.</div>
+<div class="card">Konten.com: IG @sosial_pr_reels + YouTube @prsosial-t5v tertaut 2/2, campaign Gak Masuk Akal Rp3.000/1.000 views (CPM awal Rp1.500 dari 1.000 views). Belum ada video diposting.</div>
+<div class="card">Projects.co.id: 3 paket Rp150–200 ribu status Registered menunggu verifikasi admin. Belum ada klien/uang.</div>
+<div class="card">CliperClip: 13 campaign buka, tes Klip Kenalan Rp4.000/1.000 views 36 detik selesai, belum upload (akun verifikasi + visual asli).</div>
+<div class="card"><span class="wait">IG @deks.38: menunggu persetujuan login di HP pemilik.</span> Belum login, 5 konten belum dibuat, pr.social baru belum terhubung.</div>
+<div class="card">Views teratas: IG Lomba Perahu 153 · IG Hujan 79 · YouTube Tetangga Julid 12. Penghasilan konten belum ada.</div>
+</section>
+<section><h2>Contoh Video Hasil Tim</h2>
+<div class="card"><h3>Warung Malam Ep1 — versi panjang 4 menit 43 detik</h3>
+<video controls preload="metadata" src="media/warung-malam-ep1-panjang.mp4"></video>
+<p>Status: <span class="ok">gaya disetujui pr</span>, durasi minimal 3 menit terpenuhi. Belum upload, voice natural belum diisi.</p></div>
+<div class="card"><h3>Warung Malam Ep1 — 1 menit (Claude)</h3>
+<video controls preload="metadata" src="media/warung-malam-ep1-1menit.mp4"></video>
+<p>Status: <span class="ok">disetujui pr, ini baru bagus</span>, dinilai terlalu pendek.</p></div>
+<div class="card"><h3>Klipper Reaksi Windah Basudara — 3 menit 3 detik</h3>
+<video controls preload="metadata" src="media/klipper-reaksi-windah.mp4"></video>
+<p>Status: <span class="ok">format disetujui pr, tambah efek</span>. Belum upload publik, izin pemilik belum jelas.</p></div>
+<div class="card"><h3>Clipper SPBU Part 1</h3>
+<video controls preload="metadata" src="media/klipper-spbu-part1.mp4"></video>
+<p>Status: <span class="bad">ditolak upload</span>, klip berulang + penjelasan berbelit. Format diganti momen/reaksi.</p></div>
+<div class="card"><h3>Review PCX vs NMAX</h3>
+<video controls preload="metadata" src="media/review-pcx-nmax.mp4"></video>
+<p>Status: contoh gaya informasi, belum upload.</p></div>
+<div class="card"><h3>Lomba Perahu Paling Lambat</h3>
+<video controls preload="metadata" src="media/lomba-perahu.mp4"></video>
+<p>Status: sudah tayang di IG @sosial_pr_reels, 153 views, teratas. Cerita lomba tidak dilanjutkan.</p></div>
+</section>
+<section><h2>job38 — Tugas &amp; Uang / Klipper</h2><div class="card">Pegang IG @deks.38 (menunggu persetujuan HP), klipper momen/reaksi + efek, tes CliperClip, panel. Uang jalur job38 Rp0.</div></section>
+<section><h2>kontol — Konten</h2><div class="card">Pegang IG @sosial_pr_reels untuk konten, review kendaraan, pantau views. Token 20-27%, reset 3 Jan 2027 05.31 WIB.</div></section>
+<section><h2>tai — Bos Tim / Tugas &amp; Uang</h2><div class="card">pr.social kokom09 tiap jam premium dulu, payout $0,69, saldo $0,0784, X Works, Konten.com tertaut 2/2, Warung Malam 3 menit+.</div></section>
+<section><h2>job93 — Klipper &amp; Riset Viral</h2><div class="card">Rencana 10 klip Gak Masuk Akal selesai, disesuaikan format momen/reaksi, laporan 20.00 WIB.</div></section>
 <script>
-const tabs=document.querySelectorAll('.tabs button');
-tabs.forEach(b=>b.addEventListener('click',()=>{
- tabs.forEach(x=>x.setAttribute('aria-selected','false'));
- b.setAttribute('aria-selected','true');
- document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
- document.getElementById('view-'+b.dataset.view).classList.add('active');
- window.scrollTo({top:0,behavior:'smooth'});
-}));
-document.querySelectorAll('[data-search]').forEach(inp=>{
- inp.addEventListener('input',()=>{
-  const q=inp.value.trim().toLowerCase();let n=0;
-  document.querySelectorAll('#'+inp.dataset.search+' .card').forEach(c=>{
-   const ok=!q||c.textContent.toLowerCase().includes(q);
-   c.style.display=ok?'':'none';if(ok)n++;});
-  const e=inp.parentElement.querySelector('.empty');
-  if(e)e.style.display=n?'none':'block';
- });
-});
+function tab(i){document.querySelectorAll('section').forEach((s,j)=>s.classList.toggle('on',i==j));
+document.querySelectorAll('nav button').forEach((b,j)=>b.classList.toggle('on',i==j));window.scrollTo(0,0)}
 </script></body></html>
