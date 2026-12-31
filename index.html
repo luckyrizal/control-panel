@@ -3,7 +3,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="Panel Control Semua Akun: pr owner, tai Bos Tim, job38, kontol, job93 anggota tim.">
-<link rel="icon" href="data:,">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0284c7">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Panel Tim">
+<link rel="apple-touch-icon" href="icon-192.png">
 <title>Panel Control Semua Akun</title>
 <style>
 :root{--bg:#0ea5e9;--bg2:#0284c7;--card:#fff;--ink:#0f2436;--muted:#5b7183;--line:#dbe7ef;--track:#d8eefb;--accent:#0369a1;--green:#15803d;--green-bg:#dcfce7;--amber:#b45309;--amber-bg:#fef3c7;--red:#b91c1c;--red-bg:#fee2e2;--grey-bg:#e8eef3;--shadow:0 2px 10px rgba(3,60,90,.18)}
@@ -242,4 +249,6 @@ document.querySelectorAll('[data-search]').forEach(inp=>{
   if(e)e.style.display=n?'none':'block';
  });
 });
-</script></body></html>
+</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
+</body></html>
